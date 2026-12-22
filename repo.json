@@ -1,0 +1,13 @@
+{
+  "slug": "role_rewards",
+  "kind": "addon",
+  "parent": "agencies",
+  "server_module_dir": "Modules/RoleRewards",
+  "app_feature_id": null,
+  "version": "1.1.42",
+  "requires": [
+    "base:users@1",
+    "agencies@^1",
+    "mall@^1"
+  ]
+}

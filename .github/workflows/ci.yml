@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+concurrency:
+  group: ci-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  server:
+    runs-on: [self-hosted, appgo-ci]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: install on the base, validate, contract, signature, own tests
+        run: /opt/appgo-ci/bin/ci-feature.sh
+  app:
+    needs: server
+    runs-on: [self-hosted, appgo-ci]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: app side (only when the repo has app/)
+        run: /opt/appgo-ci/bin/ci-app.sh

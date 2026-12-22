@@ -1,0 +1,19 @@
+{
+    "normalization": "sha256 of file content after CRLF -> LF; key = file name without .php",
+    "migrations": {
+        "2025_09_17_000000_create_role_rewards_logs_table": "ef89178b71410a6e1d7ffd984a44a6ed663fe0565fdb78fd8cc588e967108e49",
+        "2025_09_17_000000_create_user_role_rewards_logs_table": "a4d6b75edae1534eac7e9cb88393c03642b9b10802e63e1a247bd05482950fbb",
+        "2025_09_17_000004_add_sub_type_to_user_history_rewards_table": "a92a663082eb6bc389e95eab819240a1fb452599278553c94f61e3cc66546de9",
+        "2025_09_17_000005_add_delete_to_user_history_rewards_logs_table": "74a2ea6f43228b702f96106bd98751e34df5099792b3ff83d24f87162d7e6dbf",
+        "2025_09_18_064757_add_view_user_history_rewards_table": "0b1d2ca946ba4b203f1156b36f72a8000be4a460e774a273564117a45654a2ce",
+        "2025_09_18_064777_add_marged_view_user_history_rewards_table": "0568752b7578517dfffccfd1cd39c9a1e617a85d875a4c0bf82e007af236c0a1",
+        "2025_09_19_064757_add_keys_to_user_history_rewards_table": "46153712d2aa0675e552502a46267df0f5f1423d66a60366dbbb781022922a5d",
+        "2025_09_19_064757_add_keys_v2_to_user_history_rewards_table": "a1b9f02da7a5427d2d06f38b45d06524a6784b67130eaf11e1e79baa20ecc61a",
+        "2025_09_19_064757_add_v2_view_user_history_rewards_table": "2a14926eb143e8e962726cb2cfe2d9d71bbce2f7057021e1efeee157958772d3",
+        "2025_09_23_104248_add_delete_to_user_history_rewards": "055f14b85bc83d13d2798b7cff612d474ae971b2aa14fcc474bea23041fc15bc",
+        "2026_09_14_181001_role_rewards_replays_drop_exact_duplicate_indexes": "2e4e339ad34fdd2fbe5d744a4dd81e4773943dc31e8b458a0626d65fbdf824bf",
+        "2026_10_21_130000_seed_the_role_rewards_switch_row": "9f316dbb080eb0dc16c06f80b4840bbe38296c85bf7249c26a4ee025247868b9",
+        "2026_10_22_230100_record_the_role_rewards_role_editor_permissions_that_already_exist": "1063ba193e4b74883cb1919aacbb82d12ad5428150da4bfee6ea7d7f57a902f6",
+        "2026_10_31_110000_give_the_user_history_rewards_menu_row_its_permission": "2cdbe16c6125936e0e03041ba7a3dfa5a6cdefa2240a45786973d2c001bbb2b1"
+    }
+}

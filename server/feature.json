@@ -1,0 +1,124 @@
+{
+    "contract": "2.1",
+    "slug": "role_rewards",
+    "kind": "addon",
+    "parent": "agencies",
+    "version": "1.1.42",
+    "name": {
+        "key": "role_rewards::feature.name"
+    },
+    "description": {
+        "key": "role_rewards::feature.description"
+    },
+    "app_switch": "role_rewards",
+    "requires": [
+        "base:users@1",
+        "agencies@^1",
+        "mall@^1"
+    ],
+    "slots": {
+        "data": {
+            "tables": [
+                "role_rewards",
+                "user_history_rewards"
+            ],
+            "grandfathered": [
+                "role_rewards",
+                "user_history_rewards"
+            ],
+            "legacy_migrations": [
+                "2025_09_17_000000_create_role_rewards_logs_table.php",
+                "2025_09_17_000000_create_user_role_rewards_logs_table.php",
+                "2025_09_17_000004_add_sub_type_to_user_history_rewards_table.php",
+                "2025_09_17_000005_add_delete_to_user_history_rewards_logs_table.php",
+                "2025_09_18_064757_add_view_user_history_rewards_table.php",
+                "2025_09_18_064777_add_marged_view_user_history_rewards_table.php",
+                "2025_09_19_064757_add_keys_to_user_history_rewards_table.php",
+                "2025_09_19_064757_add_keys_v2_to_user_history_rewards_table.php",
+                "2025_09_19_064757_add_v2_view_user_history_rewards_table.php",
+                "2025_09_23_104248_add_delete_to_user_history_rewards.php"
+            ],
+            "legacy_fk_migrations": [
+                "2025_09_17_000000_create_user_role_rewards_logs_table.php"
+            ],
+            "alters": [
+                {
+                    "table": "admin_menu",
+                    "kind": "dml",
+                    "reason": "2026_10_31_110000_give_the_user_history_rewards_menu_row_its_permission gives this feature's menu row a permission where it has none (the row was planted without one by a base migration); no row is created, moved or removed"
+                },
+                {
+                    "table": "*",
+                    "kind": "dml",
+                    "reason": "the two 2025_09 view migrations build the merged user_history_rewards views with SQL assembled at run time (original migrations; the intermediate one only gained a hasTable guard for wares, o_vips and badges)"
+                },
+                {
+                    "table": "app_features",
+                    "kind": "dml",
+                    "reason": "2026_10_21_130000 puts the role_rewards switch row there (insert-if-missing, with the status of its parent agencies; an existing row is never touched)"
+                },
+                {
+                    "table": "feature_panel_rows",
+                    "kind": "dml",
+                    "reason": "2026_10_22_230100 records the permissions of this feature that already exist on a server as the feature's own (a record only; nothing is created, changed or removed)"
+                }
+            ]
+        },
+        "panel_menu": [
+            {
+                "title": "Other",
+                "icon": "fa-question-circle",
+                "children": [
+                    {
+                        "title": "User History Rewards",
+                        "uri": "user-history-rewards",
+                        "permission": "browse-user-reward"
+                    }
+                ]
+            }
+        ],
+        "panel_permissions": [
+            {
+                "key": "browse-roles-reward",
+                "legacy": true,
+                "category": "Employees and Permissions",
+                "default_positions": [
+                    "admin"
+                ]
+            },
+            {
+                "key": "create-roles-reward",
+                "legacy": true,
+                "category": "Employees and Permissions",
+                "default_positions": [
+                    "admin"
+                ]
+            },
+            {
+                "key": "delete-roles-reward",
+                "legacy": true,
+                "category": "Employees and Permissions",
+                "default_positions": [
+                    "admin"
+                ]
+            },
+            {
+                "key": "edit-roles-reward",
+                "legacy": true,
+                "category": "Employees and Permissions",
+                "default_positions": [
+                    "admin"
+                ]
+            },
+            {
+                "key": "browse-user-reward",
+                "legacy": true,
+                "category": "reward",
+                "default_positions": [
+                    "admin"
+                ]
+            }
+        ]
+    },
+    "namespace": "Modules\\RoleRewards"
+}
